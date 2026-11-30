@@ -1,4 +1,4 @@
-const CACHE = 'qaitbay-v14';
+const CACHE = 'qaitbay-v15';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 const VIDEOS = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((i) => [`./videos/w5-${i}.mp4`, `./videos/w5-${i}.jpg`]);
 self.addEventListener('install', (e) => {
@@ -11,7 +11,7 @@ self.addEventListener('install', (e) => {
     );
 });
 self.addEventListener('activate', (e) => {
-    e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+    e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('qaitbay-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 async function serveMedia(req) {
     const cache = await caches.open(CACHE);
