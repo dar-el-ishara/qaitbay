@@ -1,4 +1,4 @@
-const CACHE = 'qaitbay-v12';
+const CACHE = 'qaitbay-v13';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', (e) => {
     e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -8,6 +8,7 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
     if (e.request.method !== 'GET') return;
+    if (/\.mp4(\?|$)/.test(e.request.url)) return;
     e.respondWith(
         caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
             const copy = res.clone();
